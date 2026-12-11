@@ -1,0 +1,62 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install --upgrade pip pytest
+      - name: Test suite
+        run: python -m pytest -q
+      - name: Rating and sizing agree
+        run: |
+          python - <<'PY'
+          from heatex import Flow, solve_lmtd, solve_ntu
+          r = solve_lmtd(2.0, 4180.0, 3.0, 4180.0, 90.0, 20.0, 500.0, 5.0, Flow.COUNTER)
+          s = solve_ntu(2.0, 4180.0, 3.0, 4180.0, 90.0, 20.0, r.th_out, r.tc_out, 500.0, Flow.COUNTER)
+          assert abs(s.area - 5.0) < 1e-9, s.area
+          assert abs(s.q - r.q) < 1e-6, (s.q, r.q)
+          assert abs(r.u * r.area * r.lmtd - r.q) < 1e-6
+          print("round trip ok")
+          PY
+      - name: CLI JSON is valid
+        run: |
+          python -m heatex --m-hot 2 --m-cold 3 --th-in 90 --tc-in 20 --u 500 --area 5 --json > out.json
+          python - <<'PY'
+          import json
+          d = json.load(open("out.json"))
+          assert d["status"] == "ok"
+          assert 139000 < d["q"] < 141000, d["q"]
+          assert d["flow"] == "counter"
+          print("cli ok")
+          PY
+      - name: Impossible inputs are refused
+        run: |
+          if python -m heatex --mode size --m-hot 2 --m-cold 3 --th-in 90 --tc-in 20 \
+               --th-out 85 --tc-out 24.78 --u 500; then
+            echo "unbalanced energy was accepted"; exit 1
+          fi
+          echo "rejection ok"
+      - name: Demo data comes from the solver
+        run: |
+          python tools/gen_demo.py
+          python - <<'PY'
+          import json
+          d = json.load(open("demo_data.json"))
+          assert len(d["cases"]) == 5
+          assert len(d["curves"]) == 6
+          print("demo ok")
+          PY

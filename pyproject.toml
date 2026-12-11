@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amer-karim-heat-exchanger"
+version = "1.0.0"
+description = "Heat exchanger rating and sizing: LMTD and effectiveness-NTU. By Amer Karim"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Amer Karim"}]
+keywords = ["heat-transfer", "lmtd", "ntu", "engineering"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+heatex = "heatex.cli:main"
+
+[tool.setuptools]
+packages = ["heatex"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

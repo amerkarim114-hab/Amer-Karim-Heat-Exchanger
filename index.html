@@ -33,6 +33,24 @@
   svg{width:100%;height:auto;display:block}
   footer{border-top:1px solid var(--line);margin-top:28px;padding-top:16px;color:var(--muted);font-size:13px}
   code{background:#eef0f6;border-radius:5px;padding:1px 5px;font-size:13px}
+
+  :root{color-scheme:light;--accent:#9f1239;--bg:#f4f5f8}
+  body{background:radial-gradient(ellipse at top right,#fce7ef 0,transparent 34rem),var(--bg)}
+  header{background:linear-gradient(120deg,#172033,#392333);color:#fff;border:0;padding:40px 20px 30px}
+  header .brand b,header .sub,header .brand span{color:#f9dce7!important}
+  header h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;margin:12px 0}
+  .panel,.card{box-shadow:0 8px 24px #1720330d;border-radius:20px}
+  .card{transition:transform .2s ease,box-shadow .2s ease;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #17203318}
+  .card h2{line-height:1.35;margin-bottom:8px}
+  .row{gap:12px;padding:8px 0;border-color:#e5e7eb}
+  .row span:last-child{text-align:right}
+  .chip{box-shadow:0 3px 10px #1720330b}
+  a{color:#9f1239;text-underline-offset:3px}
+  a:focus-visible{outline:3px solid #0e7490;outline-offset:4px}
+  #chart svg{display:block;min-height:150px}
+  @media(max-width:520px){main{padding:14px 12px 28px!important}.panel,.card{padding:12px}.row{font-size:13px}header{padding:24px 16px}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.card:hover{transform:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://amerkarim114-hab.github.io/Amer-Karim-Heat-Exchanger/#website", "url": "https://amerkarim114-hab.github.io/Amer-Karim-Heat-Exchanger/", "name": "Eng Amer Karim", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://eng-amer-karim.vercel.app/#person"}, "about": {"@id": "https://eng-amer-karim.vercel.app/#person"}}]}</script>{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://amerkarim114-hab.github.io/Amer-Karim-Heat-Exchanger/#website", "url": "https://amerkarim114-hab.github.io/Amer-Karim-Heat-Exchanger/", "name": "Eng Amer Karim", "inLanguage": ["ar", "en"], "publisher": {"@id": "https://eng-amer-karim.vercel.app/#person"}, "about": {"@id": "https://eng-amer-karim.vercel.app/#person"}}]}
 <script type="application/ld+json">
@@ -96,7 +114,7 @@
 <header><div class="wrap">
   <div class="brand"><b>Amer Karim</b> <span style="color:#9ca3af">/</span> <span style="font-size:14px;color:var(--muted)">engineering tools</span></div>
   <h1>Heat Exchanger</h1>
-  <p class="sub"><span style="font-size:17px;color:#374151">المبادلات الحرارية: طريقة LMTD وطريقة NTU</span> · rating and sizing, counterflow and parallel flow</p>
+  <p class="sub"><span style="font-size:17px;color:#374151">Heat exchangers: LMTD and NTU methods</span> · rating and sizing, counterflow and parallel flow</p>
 </div></header>
 <main class="wrap">
   <div class="strip" id="strip"></div>
@@ -151,7 +169,7 @@ function card(c) {
   ];
   return `<article class="card">
     <h2>${c.name} <span class="tag">${r.method}</span></h2>
-    <p class="ar">${c.arabic}</p>
+    <p class="ar">${c.result.method === "lmtd" ? "LMTD rating" : "NTU sizing"}</p>
     <p class="note">${c.note}</p>
     ${rows.map(([k, v]) => `<div class="row"><span>${k}</span><span>${v}</span></div>`).join("")}
   </article>`;
